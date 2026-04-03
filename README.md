@@ -12,7 +12,7 @@
 
 ## 环境要求
 
-1. **System**: Linux (建议使用 Ubuntu/Debian)
+1. **System**: Linux
 2. **Dependencies**:
    - `pdftoppm`: 属于 `poppler-utils` 包，用于 PDF 页面渲染。
    - `Rust`: 用于运行宿主程序。
