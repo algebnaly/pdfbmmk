@@ -29,8 +29,7 @@ export async function analyzeTocImage(
             type: "text",
             text: `你是一个专业的 PDF 视觉解析引擎。请分析这张文档图片：
 1. 判断这是否是目录页 (Table of Contents)。
-2. 如果是，观察页面底部内容，判断目录是否还在继续（如列表被突然截断）。
-3. 提取所有的目录条目，包含层级、编号、标题和逻辑页码。严格忽略由于排版产生的对齐点号（...）。`,
+2. 提取所有的目录条目，包含层级、编号、标题和逻辑页码。严格忽略由于排版产生的对齐点号（...）。`,
           },
           { type: "image", image: imageBuffer },
         ],
@@ -39,7 +38,7 @@ export async function analyzeTocImage(
   });
 
   console.log(
-    `TOC Analysis Complete: isToc=${result.output.isTocPage}, continueNext=${result.output.continueNext}, entries=${result.output.entries.length}`,
+    `TOC Analysis Complete: isToc=${result.output.isTocPage}, entries=${result.output.entries.length}`,
   );
   return result.output;
 }

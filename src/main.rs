@@ -64,7 +64,6 @@ struct TocEntry {
 #[serde(rename_all = "camelCase")]
 struct TocResponse {
     is_toc_page: bool,
-    continue_next: bool,
     entries: Vec<TocEntry>,
 }
 
@@ -159,7 +158,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     println!("  Found TOC! Collected {} entries.", res.entries.len());
                     all_entries.extend(res.entries);
                     toc_end_page = page_num;
-                    if !res.continue_next { break; }
                 } else if !all_entries.is_empty() { break; }
             }
 

@@ -12,7 +12,6 @@ export const tocEntryZod = z.object({
 
 export const tocAnalyzeZod = z.object({
   isTocPage: z.boolean().describe("当前图片的内容是否为目录页 (Table of Contents)？"),
-  continueNext: z.boolean().describe("根据页面底部特征判断，目录是否未完结，需要继续读取下一页图片？如果到底了请填 false。"),
   entries: z.array(tocEntryZod).describe("提取到的目录项列表。如果不是目录页，必须返回空数组 []。"),
 });
 
@@ -35,7 +34,6 @@ export type ImagePostBodyType = Static<typeof imagePostBody>;
 // TOC 接口的返回格式
 export const tocAnalyzeResponseSchema = t.Object({
   isTocPage: t.Boolean(),
-  continueNext: t.Boolean(),
   entries: t.Array(
     t.Object({
       level: t.Integer(),
